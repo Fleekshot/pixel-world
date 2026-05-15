@@ -1,0 +1,55 @@
+// Shared constants (mirrors server/config.js for the client)
+const TILES = {
+  AIR: 0, GRASS: 1, DIRT: 2, STONE: 3,
+  STRUCT_WALL: 4, STRUCT_FLOOR: 5,
+  DOOR_CLOSED: 6, DOOR_OPEN: 7,
+  WOOD: 8, GLASS: 9, VINE: 10,
+  BEDROCK: 11,
+  UPG_JUMP: 12, UPG_ANTENNA: 13, UPG_SPEED: 14,
+  LADDER: 15,
+};
+
+const TILE_SIZE = 16;
+const CHUNK_WIDTH = 32;
+const WORLD_HEIGHT = 200;
+
+// Colors for each tile type
+const TILE_COLORS = {
+  [TILES.GRASS]:       0x4caf50,
+  [TILES.DIRT]:        0x8d6e63,
+  [TILES.STONE]:       0x78909c,
+  [TILES.STRUCT_WALL]: 0x546e7a,
+  [TILES.STRUCT_FLOOR]:0x607d8b,
+  [TILES.DOOR_CLOSED]: 0xa1887f,
+  [TILES.DOOR_OPEN]:   0x5d4037,
+  [TILES.WOOD]:        0xbcaaa4,
+  [TILES.GLASS]:       0x80deea,
+  [TILES.VINE]:        0x2e7d32,
+  [TILES.BEDROCK]:     0x212121,
+  [TILES.LADDER]:      0x795548,
+  [TILES.UPG_JUMP]:    0xffeb3b,
+  [TILES.UPG_ANTENNA]: 0xce93d8,
+  [TILES.UPG_SPEED]:   0x80cbc4,
+};
+
+const TILE_LABELS = {
+  [TILES.DIRT]:  'Dirt',
+  [TILES.STONE]: 'Stone',
+  [TILES.WOOD]:  'Wood',
+  [TILES.GLASS]: 'Glass',
+};
+
+const SOLID_TILES_CLIENT = new Set([
+  TILES.GRASS, TILES.DIRT, TILES.STONE,
+  TILES.STRUCT_WALL, TILES.STRUCT_FLOOR,
+  TILES.DOOR_CLOSED, TILES.WOOD, TILES.GLASS, TILES.BEDROCK,
+]);
+
+const INDESTRUCTIBLE_TILES_CLIENT = new Set([
+  TILES.STRUCT_WALL, TILES.STRUCT_FLOOR,
+  TILES.DOOR_CLOSED, TILES.DOOR_OPEN,
+  TILES.VINE, TILES.BEDROCK, TILES.LADDER,
+]);
+
+const PLAYER_MAX_HP = 100;
+const PLAYER_MAX_STAMINA = 100;
